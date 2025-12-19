@@ -17,6 +17,7 @@ frame_size = 0.025
 frame_stride = 0.015
 NFFT=512
 nfilt = 40
+num_ceps = 12
 
 
 sample_rate, signal = scipy.io.wavfile.read('./source/voice_test.wav') 
@@ -75,4 +76,16 @@ filter_banks = 20 * np.log10(filter_banks)  # dB
 
 
 plt.matshow(filter_banks.T)
+plt.title('filter bank')
+
+
+mfcc = dct(filter_banks, type=2, axis=1, norm='ortho')[:, 1:(num_ceps + 1)] # 保持在2-13
+
+plt.matshow(mfcc.T)
 plt.title('MFCC')
+
+# (nframes, ncoeff) = mfcc.shape
+# n = np.arange(ncoeff)
+# lift = 1 + (cep_lifter / 2) * np.sin(np.pi * n / cep_lifter)
+# mfcc *= lift
+
